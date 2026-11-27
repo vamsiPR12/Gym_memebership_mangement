@@ -1,23 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Dumbbell } from "lucide-react";
+import { gymConfig } from "@/lib/config";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: `${gymConfig.name} — Build a Stronger You` }] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background px-6 text-center font-sans">
+      <div className="flex items-center gap-3 text-primary">
+        <Dumbbell className="h-10 w-10" />
+        <span className="font-display text-4xl font-extrabold uppercase italic tracking-wide">
+          {gymConfig.name}
+        </span>
+      </div>
+      <h1 className="font-display text-6xl font-extrabold uppercase italic leading-none text-foreground md:text-8xl">
+        Build a <span className="text-primary">stronger</span> you
+      </h1>
+      <p className="max-w-md text-muted-foreground">
+        Phase 1 complete — design system ready. The full website arrives in Phase 2.
+      </p>
+    </main>
   );
 }
