@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Architecture and schema plan live in docs/ARCHITECTURE.md; keep it current. Why: the user works phase by phase.
+- Backend is Lovable Cloud (Postgres + RLS + Auth) with TanStack server functions, not Express/Prisma. Why: platform stack; RLS enforces member data isolation.
+- Roles live in `user_roles` with `has_role()`; never on profiles. Why: prevents privilege escalation.
+- Money stored as integer paise; payments are never deleted, corrections add rows + audit log. Why: audit trail.
+- Gym business details come from one config/settings source, never hardcoded in components. Why: user requires configurability.
