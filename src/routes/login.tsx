@@ -1,33 +1,57 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Lock, Mail } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { z } from "zod";
+import { supabase } from "@/integrations/supabase/client";
 import { gymConfig } from "@/lib/config";
-import { images } from "@/lib/images";
+import { getMyRoles, homeFor } from "@/lib/auth-client";
+import { AuthLayout, inputCls, btnCls } from "@/components/site/AuthCard";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: `Member Login — ${gymConfig.name}` }, { name: "robots", content: "noindex" }] }),
   component: Login,
 });
 
+const schema = z.object({ email: z.string().trim().email("Enter a valid email"), password: z.string().min(1, "Enter your password") });
+
 function Login() {
+  const navigate = useNavigate();
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const r = schema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
+    if (!r.success) return setError(r.error.issues[0]?.message ?? "Check your details");
+    setBusy(true); setError(null);
+    const { data, error } = await supabase.auth.signInWithPassword(r.data);
+    if (error || !data.user) {
+      setBusy(false);
+      return setError(error?.status === 429 ? "Too many attempts. Please wait a few minutes." : "Incorrect email or password.");
+    }
+    const roles = await getMyRoles(data.user.id).catch(() => []);
+    if (roles.length === 0) {
+      await supabase.auth.signOut(); setBusy(false);
+      return setError("Your account isn't set up yet. Please contact the front desk.");
+    }
+    navigate({ to: homeFor(roles), replace: true });
+  };
+
   return (
-    <section className="relative isolate overflow-hidden">
-      <img src={images.trainer} alt="" fetchPriority="high" width={1312} height={1199} className="absolute inset-0 -z-10 size-full object-cover opacity-30" />
-      <div className="mx-auto grid min-h-[75vh] max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
-        <div>
-          <Link to="/" className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary"><ArrowLeft className="h-4 w-4" /> Back to home</Link>
-          <h1 className="font-display text-6xl font-extrabold uppercase italic leading-none md:text-7xl">Member<br /><span className="text-primary">login</span></h1>
-          <p className="mt-4 max-w-sm text-muted-foreground">Access your membership, workout plan and latest updates.</p>
+    <AuthLayout title="Member" accent="login" text="Access your membership, workout plan and latest updates.">
+      <h2 className="text-2xl font-semibold">Sign in</h2>
+      <form onSubmit={onSubmit} noValidate className="mt-6 space-y-4">
+        <input name="email" type="email" autoComplete="email" placeholder="Email address" className={inputCls} />
+        <div className="relative">
+          <input name="password" type={show ? "text" : "password"} autoComplete="current-password" placeholder="Password" className={inputCls} />
+          <button type="button" aria-label={show ? "Hide password" : "Show password"} onClick={() => setShow(!show)} className="absolute right-3 top-3 text-muted-foreground">{show ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}</button>
         </div>
-        <div className="rounded-2xl border border-border bg-card/90 p-8 backdrop-blur">
-          <h2 className="text-2xl font-semibold">Sign in</h2>
-          <div className="mt-6 space-y-4">
-            <label className="flex items-center gap-3 rounded-lg border border-input bg-secondary px-4 py-3"><Mail className="h-4 w-4 text-muted-foreground" /><input disabled placeholder="Email address" className="w-full bg-transparent text-sm outline-hidden" /></label>
-            <label className="flex items-center gap-3 rounded-lg border border-input bg-secondary px-4 py-3"><Lock className="h-4 w-4 text-muted-foreground" /><input disabled type="password" placeholder="Password" className="w-full bg-transparent text-sm outline-hidden" /></label>
-            <button disabled className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground opacity-60">Login</button>
-            <p className="text-center text-xs text-muted-foreground">Sign-in is switched on in Phase 4. Member accounts are created by the gym admin.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+        <button disabled={busy} className={btnCls}>{busy ? "Signing in…" : "Login"}</button>
+        <Link to="/forgot-password" className="block text-center text-sm text-muted-foreground hover:text-primary">Forgot password?</Link>
+        <p className="text-center text-xs text-muted-foreground">New member? Accounts are created by the gym — ask at the front desk.</p>
+      </form>
+    </AuthLayout>
   );
 }

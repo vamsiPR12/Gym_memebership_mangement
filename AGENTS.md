@@ -38,3 +38,5 @@ use the editor.
 - Permission helpers (has_role, is_trainer_of, is_staff, can_access_plan, can_edit_plan) are not executable by anon; anon-facing policies must not call them. Why: keeps role checks private; anon policies would error.
 - Public read data goes through src/lib/public-data.functions.ts with the server publishable client. Why: SSR-safe, RLS-scoped.
 - Membership status is refreshed by public.refresh_membership_statuses() (expires past end_date; activates pending only when a confirmed payment exists). Why: renewal must never imply payment.
+- Public sign-up is disabled; accounts are created by admins via service-role server functions. The first admin comes from /setup, which refuses once any admin exists. Why: gym approves members.
+- Signed-in pages live under src/routes/_authenticated/ (ssr:false gate loads user + roles into context); /portal requires member, /admin requires admin or trainer. Site header/footer hide on those paths. Why: one gate, role checks per area; RLS still enforces data access.
