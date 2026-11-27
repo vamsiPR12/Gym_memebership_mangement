@@ -3,10 +3,10 @@
 - [x] Phase 2: public website (static plans + contact via email until DB)
 - [x] Phase 3: database (schema, access rules, seed plans+settings; plans page reads DB)
 - [x] Phase 4: sign-in, reset, first-admin setup, role-guarded portal/admin shells
-- [ ] User: create first admin at /setup
+- [x] User: create first admin at /setup
 - [x] Phase 5: admin dashboard + member management
 - [x] Phase 6: memberships & payments (assign, renew, record, void)
 - [x] Phase 7: trainer assignment, workout plan builder, member portal (plan, ticks, membership, payments)
 - [x] Phase 8: announcements (admin drafts/publish/archive, read counts; member feed with unread)
 - [x] Phase 9: reports page (revenue, methods, joins, expiring, CSV) + daily status job 00:05 IST
-- [ ] Phase 10: testing & polish — awaiting approval
+- [x] Phase 10: security scan, signed-out access checks, public pages desktop+mobile, 20 unit tests

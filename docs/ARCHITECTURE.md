@@ -70,3 +70,6 @@ Added by us: `CRON_SECRET` (verifies scheduled job calls). No secrets in the rep
 
 ## Phases
 1 Setup & architecture ✅ · 2 Design system + public site ✅ · 3 Database ✅ · 4 Auth & roles ✅ · 5 Admin + members ✅ · 6 Memberships & payments · 7 Workouts · 8 Announcements · 9 Reports & automation · 10 Tests, security, deploy
+
+## Status
+All 10 phases built. Remaining placeholders: gym address/contact/socials, testimonials and trainer bios in config/settings.
