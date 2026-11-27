@@ -28,7 +28,7 @@ function Login() {
     const { data, error } = await supabase.auth.signInWithPassword(r.data);
     if (error || !data.user) {
       setBusy(false);
-      return setError(error?.status === 429 ? "Too many attempts. Please wait a few minutes." : "Incorrect email or password.");
+      return setError(error?.status === 429 ? "Too many attempts. Please wait a few minutes." : error?.code === "user_banned" ? "This account has been deactivated. Please contact the front desk." : "Incorrect email or password.");
     }
     const roles = await getMyRoles(data.user.id).catch(() => []);
     if (roles.length === 0) {

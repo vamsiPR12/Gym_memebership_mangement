@@ -40,3 +40,6 @@ use the editor.
 - Membership status is refreshed by public.refresh_membership_statuses() (expires past end_date; activates pending only when a confirmed payment exists). Why: renewal must never imply payment.
 - Public sign-up is disabled; accounts are created by admins via service-role server functions. The first admin comes from /setup, which refuses once any admin exists. Why: gym approves members.
 - Signed-in pages live under src/routes/_authenticated/ (ssr:false gate loads user + roles into context); /portal requires member, /admin requires admin or trainer. Site header/footer hide on those paths. Why: one gate, role checks per area; RLS still enforces data access.
+
+- Admin reads use the browser client (RLS) via query options in src/lib/admin-queries.ts; account creation/updates go through src/lib/members.functions.ts (admin check, service role, audit log). Why: auth users need the service role; every change is audited.
+- Deactivating a profile also bans the auth user. Why: deactivated people must not sign in.
