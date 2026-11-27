@@ -69,4 +69,4 @@ Managed automatically by Lovable Cloud: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KE
 Added by us: `CRON_SECRET` (verifies scheduled job calls). No secrets in the repo.
 
 ## Phases
-1 Setup & architecture ✅ · 2 Design system + public site · 3 Database · 4 Auth & roles · 5 Admin + members · 6 Memberships & payments · 7 Workouts · 8 Announcements · 9 Reports & automation · 10 Tests, security, deploy
+1 Setup & architecture ✅ · 2 Design system + public site ✅ · 3 Database · 4 Auth & roles · 5 Admin + members · 6 Memberships & payments · 7 Workouts · 8 Announcements · 9 Reports & automation · 10 Tests, security, deploy
