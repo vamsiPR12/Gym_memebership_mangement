@@ -15,7 +15,13 @@ export const createMember = createServerFn({ method: "POST" })
     if (error || !created.user) {
       console.error(error);
       const exists = /already|registered|exists/i.test(error?.message ?? "");
-      return { ok: false as const, error: exists ? "An account with this email already exists." : "Could not create the account." };
+      const weak = /weak|easy to guess|pwned|password/i.test(error?.message ?? "");
+      return {
+        ok: false as const,
+        error: exists ? "An account with this email already exists."
+          : weak ? "That temporary password is too common and easy to guess. Choose a stronger one (mix words, numbers and symbols)."
+          : "Could not create the account.",
+      };
     }
     const id = created.user.id;
     const fail = async (msg: string, e: unknown) => {
