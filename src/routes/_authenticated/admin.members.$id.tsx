@@ -4,19 +4,19 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
-import { memberQuery, invalidateAdmin } from "@/lib/admin-queries";
+import { memberQuery, invalidateAdmin, activePlansQuery } from "@/lib/admin-queries";
 import { updateMember } from "@/lib/members.functions";
 import { updateMemberSchema } from "@/lib/member-schema";
-import { formatINR } from "@/lib/config";
 import { fmtDate } from "@/lib/dates";
 import { btnCls } from "@/components/site/AuthCard";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { ProfileFields } from "@/components/admin/ProfileFields";
+import { BillingPanel } from "@/components/admin/BillingPanel";
 import { AdminError, AdminNotFound } from "@/components/admin/RouteStates";
 
 export const Route = createFileRoute("/_authenticated/admin/members/$id")({
   beforeLoad: ({ context }) => { if (!context.roles.includes("admin")) throw redirect({ to: "/admin" }); },
-  loader: ({ context, params }) => context.queryClient.ensureQueryData(memberQuery(params.id)),
+  loader: ({ context, params }) => Promise.all([context.queryClient.ensureQueryData(memberQuery(params.id)), context.queryClient.ensureQueryData(activePlansQuery)]),
   component: MemberDetail,
   errorComponent: AdminError,
   notFoundComponent: AdminNotFound,
@@ -74,29 +74,7 @@ function MemberDetail() {
         </form>
 
         <div className="space-y-6">
-          <section className="rounded-2xl border border-border bg-card p-5">
-            <h3 className="font-semibold">Memberships</h3>
-            {data.memberships.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No memberships yet. Assigning plans comes in Phase 6.</p> : (
-              <ul className="mt-3 divide-y divide-border text-sm">
-                {data.memberships.map((ms, i) => (
-                  <li key={i} className="flex items-center justify-between gap-3 py-2"><span className="min-w-0 truncate">{ms.planName ?? "Plan"} · {fmtDate(ms.start_date)} – {fmtDate(ms.end_date)}</span><StatusBadge status={ms.status} /></li>
-                ))}
-              </ul>
-            )}
-          </section>
-          <section className="rounded-2xl border border-border bg-card p-5">
-            <h3 className="font-semibold">Payments</h3>
-            {data.payments.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No payments recorded.</p> : (
-              <ul className="mt-3 divide-y divide-border text-sm">
-                {data.payments.map((pay) => (
-                  <li key={pay.id} className="flex items-center justify-between gap-3 py-2">
-                    <span className="min-w-0 truncate">{fmtDate(pay.paid_on)} · <span className="uppercase">{pay.method.replace("_", " ")}</span> · {pay.reference}</span>
-                    <span className={pay.status === "voided" ? "text-muted-foreground line-through" : "font-medium"}>{formatINR(pay.amount_paise / 100)}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <BillingPanel memberId={id} memberships={data.memberships} payments={data.payments} />
         </div>
       </div>
     </div>

@@ -43,3 +43,4 @@ use the editor.
 
 - Admin reads use the browser client (RLS) via query options in src/lib/admin-queries.ts; account creation/updates go through src/lib/members.functions.ts (admin check, service role, audit log). Why: auth users need the service role; every change is audited.
 - Deactivating a profile also bans the auth user. Why: deactivated people must not sign in.
+- Membership/payment writes go through src/lib/billing.functions.ts; status changes come only from refresh_membership_statuses() (called via service role after writes), except voiding the last confirmed payment returns an active membership to pending. Why: one status rule; access never outlives payment.

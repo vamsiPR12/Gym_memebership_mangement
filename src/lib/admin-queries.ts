@@ -60,17 +60,28 @@ export const memberQuery = (id: string) => queryOptions({
   queryKey: ["admin", "member", id],
   queryFn: async () => {
     const [p, roles, pays] = await Promise.all([
-      supabase.from("profiles").select("*, memberships(status, start_date, end_date, membership_plans(name))").eq("id", id).maybeSingle(),
+      supabase.from("profiles").select("*, memberships(id, plan_id, status, start_date, end_date, membership_plans(name))").eq("id", id).maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", id),
-      supabase.from("payments").select("id, amount_paise, paid_on, method, reference, status").eq("member_id", id).order("paid_on", { ascending: false }).limit(20),
+      supabase.from("payments").select("id, membership_id, amount_paise, paid_on, method, reference, notes, status").eq("member_id", id).order("paid_on", { ascending: false }).order("created_at", { ascending: false }).limit(50),
     ]);
     if (p.error) throw p.error;
     if (!p.data) throw notFound();
     if (roles.error) throw roles.error;
     if (pays.error) throw pays.error;
     const { memberships, ...profile } = p.data;
-    const rows = toRows(memberships as RawMembership[]).sort((a, b) => b.end_date.localeCompare(a.end_date));
+    const rows = (memberships as (RawMembership & { id: string; plan_id: string })[])
+      .map((m) => ({ ...toRows([m])[0]!, id: m.id, planId: m.plan_id }))
+      .sort((a, b) => b.end_date.localeCompare(a.end_date));
     return { profile, roles: roles.data.map((r) => r.role), memberships: rows, payments: pays.data, status: displayStatus(profile.is_active, rows) };
+  },
+});
+
+export const activePlansQuery = queryOptions({
+  queryKey: ["admin", "plans"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("membership_plans").select("id, name, duration_days, price_paise").eq("is_active", true).order("sort_order");
+    if (error) throw error;
+    return data;
   },
 });
 
