@@ -1,14 +1,7 @@
-import hero from "@/assets/hero.jpg.asset.json";
-import strength from "@/assets/strength.jpg.asset.json";
-import cardio from "@/assets/cardio.jpg.asset.json";
-import weights from "@/assets/weights.jpg.asset.json";
-import functional from "@/assets/functional.jpg.asset.json";
-import trainer from "@/assets/trainer.jpg.asset.json";
-import lockers from "@/assets/lockers.jpg.asset.json";
-
+// Images are served from public/images so the app runs anywhere (local Vite, any host).
 export const images = {
-  hero: hero.url, strength: strength.url, cardio: cardio.url, weights: weights.url,
-  functional: functional.url, trainer: trainer.url, lockers: lockers.url,
+  hero: "/images/hero.jpg", strength: "/images/strength.jpg", cardio: "/images/cardio.jpg", weights: "/images/weights.jpg",
+  functional: "/images/functional.jpg", trainer: "/images/trainer.jpg", lockers: "/images/lockers.jpg",
 };
 
 export const facilities = [
