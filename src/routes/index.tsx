@@ -1,11 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Dumbbell, MapPin, Phone, Mail, Clock, Quote, Users, Snowflake, Lock, Car, Wifi } from "lucide-react";
-import { gymConfig, defaultPlans } from "@/lib/config";
+import { gymConfig } from "@/lib/config";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { plansQuery } from "@/lib/public-data.functions";
 import { images, facilities, gallery } from "@/lib/images";
 import { SectionTitle, PlanCard } from "@/components/site/ui";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: `${gymConfig.name} — Build a Stronger You` }, { name: "description", content: "Premium gym with expert trainers, modern equipment and flexible membership plans." }] }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(plansQuery),
   component: Index,
 });
 
@@ -20,6 +23,7 @@ const testimonials = [
 ];
 
 function Index() {
+  const { data: plans } = useSuspenseQuery(plansQuery);
   return (
     <>
       <section className="relative isolate overflow-hidden">
@@ -72,7 +76,7 @@ function Index() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <SectionTitle eyebrow="Membership" title="Choose your plan">Simple pricing, no hidden fees. Visit the front desk or contact us to join.</SectionTitle>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{defaultPlans.map((p) => <PlanCard key={p.id} plan={p} />)}</div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{plans.map((p) => <PlanCard key={p.id} plan={p} />)}</div>
       </section>
 
       <section className="bg-secondary py-20">

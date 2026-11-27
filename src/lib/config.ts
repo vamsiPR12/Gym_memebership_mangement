@@ -24,13 +24,5 @@ export const gymConfig = {
 
 export type Plan = { id: string; name: string; days: number; price: number; popular?: boolean; features: string[] };
 
-// Admin-managed in Phase 6; these are starting values.
-export const defaultPlans: Plan[] = [
-  { id: "monthly", name: "Monthly", days: 30, price: 1500, features: ["Full gym access", "Locker & shower", "Free fitness assessment"] },
-  { id: "quarterly", name: "Quarterly", days: 90, price: 4200, features: ["Everything in Monthly", "Personal workout plan", "Monthly progress check"] },
-  { id: "half-yearly", name: "Half Yearly", days: 180, price: 7800, popular: true, features: ["Everything in Quarterly", "2 personal training sessions", "Diet guidance"] },
-  { id: "yearly", name: "Yearly", days: 365, price: 14000, features: ["Everything in Half Yearly", "6 personal training sessions", "Membership freeze (15 days)"] },
-];
-
 export const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);

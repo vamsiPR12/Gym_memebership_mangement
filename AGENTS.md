@@ -35,3 +35,6 @@ use the editor.
 - Roles live in `user_roles` with `has_role()`; never on profiles. Why: prevents privilege escalation.
 - Money stored as integer paise; payments are never deleted, corrections add rows + audit log. Why: audit trail.
 - Gym business details come from one config/settings source, never hardcoded in components. Why: user requires configurability.
+- Permission helpers (has_role, is_trainer_of, is_staff, can_access_plan, can_edit_plan) are not executable by anon; anon-facing policies must not call them. Why: keeps role checks private; anon policies would error.
+- Public read data goes through src/lib/public-data.functions.ts with the server publishable client. Why: SSR-safe, RLS-scoped.
+- Membership status is refreshed by public.refresh_membership_statuses() (expires past end_date; activates pending only when a confirmed payment exists). Why: renewal must never imply payment.
