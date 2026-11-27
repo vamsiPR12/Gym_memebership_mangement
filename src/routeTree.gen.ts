@@ -25,6 +25,8 @@ import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminMembersIndexRouteImport } from './routes/_authenticated/admin.members.index'
 import { Route as AuthenticatedAdminMembersIdRouteImport } from './routes/_authenticated/admin.members.$id'
+import { Route as AuthenticatedAdminWorkoutsIndexRouteImport } from './routes/_authenticated/admin.workouts.index'
+import { Route as AuthenticatedAdminWorkoutsMemberIdRouteImport } from './routes/_authenticated/admin.workouts.$memberId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -107,6 +109,18 @@ const AuthenticatedAdminMembersIdRoute =
     path: '/members/$id',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminWorkoutsIndexRoute =
+  AuthenticatedAdminWorkoutsIndexRouteImport.update({
+    id: '/workouts/',
+    path: '/workouts/',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminWorkoutsMemberIdRoute =
+  AuthenticatedAdminWorkoutsMemberIdRouteImport.update({
+    id: '/workouts/$memberId',
+    path: '/workouts/$memberId',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -123,7 +137,9 @@ export interface FileRoutesByFullPath {
   '/portal': typeof AuthenticatedPortalRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
+  '/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
   '/admin/members/': typeof AuthenticatedAdminMembersIndexRoute
+  '/admin/workouts/': typeof AuthenticatedAdminWorkoutsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -139,7 +155,9 @@ export interface FileRoutesByTo {
   '/portal': typeof AuthenticatedPortalRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
+  '/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
   '/admin/members': typeof AuthenticatedAdminMembersIndexRoute
+  '/admin/workouts': typeof AuthenticatedAdminWorkoutsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -158,7 +176,9 @@ export interface FileRoutesById {
   '/_authenticated/portal': typeof AuthenticatedPortalRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
+  '/_authenticated/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
   '/_authenticated/admin/members/': typeof AuthenticatedAdminMembersIndexRoute
+  '/_authenticated/admin/workouts/': typeof AuthenticatedAdminWorkoutsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -177,7 +197,9 @@ export interface FileRouteTypes {
     | '/portal'
     | '/admin/'
     | '/admin/members/$id'
+    | '/admin/workouts/$memberId'
     | '/admin/members/'
+    | '/admin/workouts/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -193,7 +215,9 @@ export interface FileRouteTypes {
     | '/portal'
     | '/admin'
     | '/admin/members/$id'
+    | '/admin/workouts/$memberId'
     | '/admin/members'
+    | '/admin/workouts'
   id:
     | '__root__'
     | '/'
@@ -211,7 +235,9 @@ export interface FileRouteTypes {
     | '/_authenticated/portal'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/members/$id'
+    | '/_authenticated/admin/workouts/$memberId'
     | '/_authenticated/admin/members/'
+    | '/_authenticated/admin/workouts/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -342,19 +368,38 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminMembersIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/workouts/': {
+      id: '/_authenticated/admin/workouts/'
+      path: '/workouts'
+      fullPath: '/admin/workouts/'
+      preLoaderRoute: typeof AuthenticatedAdminWorkoutsIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/workouts/$memberId': {
+      id: '/_authenticated/admin/workouts/$memberId'
+      path: '/workouts/$memberId'
+      fullPath: '/admin/workouts/$memberId'
+      preLoaderRoute: typeof AuthenticatedAdminWorkoutsMemberIdRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminMembersIdRoute: typeof AuthenticatedAdminMembersIdRoute
+  AuthenticatedAdminWorkoutsMemberIdRoute: typeof AuthenticatedAdminWorkoutsMemberIdRoute
   AuthenticatedAdminMembersIndexRoute: typeof AuthenticatedAdminMembersIndexRoute
+  AuthenticatedAdminWorkoutsIndexRoute: typeof AuthenticatedAdminWorkoutsIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminMembersIdRoute: AuthenticatedAdminMembersIdRoute,
+  AuthenticatedAdminWorkoutsMemberIdRoute:
+    AuthenticatedAdminWorkoutsMemberIdRoute,
   AuthenticatedAdminMembersIndexRoute: AuthenticatedAdminMembersIndexRoute,
+  AuthenticatedAdminWorkoutsIndexRoute: AuthenticatedAdminWorkoutsIndexRoute,
 }
 
 const AuthenticatedAdminRouteWithChildren =

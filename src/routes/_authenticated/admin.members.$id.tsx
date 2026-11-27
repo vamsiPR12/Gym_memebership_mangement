@@ -11,12 +11,14 @@ import { fmtDate } from "@/lib/dates";
 import { btnCls } from "@/components/site/AuthCard";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { ProfileFields } from "@/components/admin/ProfileFields";
+import { TrainerSelect } from "@/components/admin/TrainerSelect";
+import { assignmentQuery, trainersQuery } from "@/lib/workout-queries";
 import { BillingPanel } from "@/components/admin/BillingPanel";
 import { AdminError, AdminNotFound } from "@/components/admin/RouteStates";
 
 export const Route = createFileRoute("/_authenticated/admin/members/$id")({
   beforeLoad: ({ context }) => { if (!context.roles.includes("admin")) throw redirect({ to: "/admin" }); },
-  loader: ({ context, params }) => Promise.all([context.queryClient.ensureQueryData(memberQuery(params.id)), context.queryClient.ensureQueryData(activePlansQuery)]),
+  loader: ({ context, params }) => Promise.all([context.queryClient.ensureQueryData(memberQuery(params.id)), context.queryClient.ensureQueryData(activePlansQuery), context.queryClient.ensureQueryData(trainersQuery), context.queryClient.ensureQueryData(assignmentQuery(params.id))]),
   component: MemberDetail,
   errorComponent: AdminError,
   notFoundComponent: AdminNotFound,
@@ -74,6 +76,7 @@ function MemberDetail() {
         </form>
 
         <div className="space-y-6">
+          {data.roles.includes("member") && <TrainerSelect memberId={id} />}
           <BillingPanel memberId={id} memberships={data.memberships} payments={data.payments} />
         </div>
       </div>

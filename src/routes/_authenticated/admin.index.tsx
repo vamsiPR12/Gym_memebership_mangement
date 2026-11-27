@@ -21,7 +21,7 @@ export const Route = createFileRoute("/_authenticated/admin/")({
 function Dashboard() {
   const { roles } = Route.useRouteContext();
   if (!roles.includes("admin")) {
-    return <div className="rounded-2xl border border-border bg-card p-6"><p className="text-muted-foreground">You're signed in as a trainer. Your assigned members and workout plans arrive in a later phase.</p></div>;
+    return <div className="rounded-2xl border border-border bg-card p-6"><p className="text-muted-foreground">You're signed in as a trainer. Open <Link to="/admin/workouts" className="text-primary">Workouts</Link> to see your assigned members and build their plans.</p></div>;
   }
   return <AdminDashboard />;
 }
