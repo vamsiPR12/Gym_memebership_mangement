@@ -1,13 +1,15 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { CheckCircle2, Circle, LayoutDashboard } from "lucide-react";
+import { CheckCircle2, Circle, LayoutDashboard, Megaphone } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { DashShell } from "@/components/site/DashShell";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { AdminError, AdminNotFound } from "@/components/admin/RouteStates";
 import { myMembershipQuery } from "@/lib/portal-queries";
+import { myAnnouncementsQuery } from "@/lib/announcement-queries";
+import { unreadCount } from "@/lib/announcement-schema";
 import { activePlanQuery, todayDoneQuery } from "@/lib/workout-queries";
 import { dayProgress } from "@/lib/workout-schema";
 import { formatINR } from "@/lib/config";
@@ -21,6 +23,7 @@ export const Route = createFileRoute("/_authenticated/portal")({
     context.queryClient.ensureQueryData(myMembershipQuery(context.user.id)),
     context.queryClient.ensureQueryData(activePlanQuery(context.user.id)),
     context.queryClient.ensureQueryData(todayDoneQuery(context.user.id)),
+    context.queryClient.ensureQueryData(myAnnouncementsQuery(context.user.id)),
   ]),
   component: Portal,
   errorComponent: AdminError,
@@ -39,6 +42,7 @@ function Portal() {
       <div className="grid gap-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <WorkoutCard userId={user.id} />
         <div className="space-y-6">
+          <AnnouncementsCard userId={user.id} />
           <section className={card}>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
               <h3 className="font-semibold">Membership</h3>
@@ -126,6 +130,46 @@ function WorkoutCard({ userId }: { userId: string }) {
           );
         })}
       </ul>
+    </section>
+  );
+}
+
+function AnnouncementsCard({ userId }: { userId: string }) {
+  const { data } = useSuspenseQuery(myAnnouncementsQuery(userId));
+  const [open, setOpen] = useState<string | null>(null);
+  const qc = useQueryClient();
+  const read = new Set(data.readIds);
+  const markRead = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("announcement_reads").upsert({ announcement_id: id, member_id: userId }, { ignoreDuplicates: true });
+      if (error) throw error;
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: myAnnouncementsQuery(userId).queryKey }),
+  });
+  const unread = unreadCount(data.items.map((a) => a.id), read);
+  return (
+    <section className={card}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+        <h3 className="flex items-center gap-2 font-semibold"><Megaphone className="h-4 w-4 text-primary" /> Announcements</h3>
+        {unread > 0 && <span className="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">{unread} new</span>}
+      </div>
+      {data.items.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">No announcements right now.</p> : (
+        <ul className="mt-3 divide-y divide-border">
+          {data.items.map((a) => {
+            const isOpen = open === a.id;
+            const isNew = !read.has(a.id);
+            return (
+              <li key={a.id} className="py-2">
+                <button aria-expanded={isOpen} onClick={() => { setOpen(isOpen ? null : a.id); if (isNew) markRead.mutate(a.id); }} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 text-left">
+                  <span className={`min-w-0 truncate text-sm ${isNew ? "font-semibold" : "text-muted-foreground"}`}>{isNew && <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary" />}{a.title}</span>
+                  <span className="shrink-0 text-xs text-muted-foreground">{a.published_at ? fmtDate(a.published_at) : ""}</span>
+                </button>
+                {isOpen && <p className="mt-2 whitespace-pre-line text-sm text-muted-foreground">{a.body}</p>}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }

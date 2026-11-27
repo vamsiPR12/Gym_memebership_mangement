@@ -45,3 +45,4 @@ use the editor.
 - Deactivating a profile also bans the auth user. Why: deactivated people must not sign in.
 - Membership/payment writes go through src/lib/billing.functions.ts; status changes come only from refresh_membership_statuses() (called via service role after writes), except voiding the last confirmed payment returns an active membership to pending. Why: one status rule; access never outlives payment.
 - Saving a workout plan inserts a new active version and deactivates the old one (never edits days/exercises in place). Why: completions cascade from exercises, so in-place edits would erase history.
+- Announcement writes go through src/lib/announcements.functions.ts (admin check + audit); members mark reads directly via RLS. Why: audited admin actions, cheap member reads.

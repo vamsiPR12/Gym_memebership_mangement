@@ -7,6 +7,7 @@
 - [x] Phase 5: admin dashboard + member management
 - [x] Phase 6: memberships & payments (assign, renew, record, void)
 - [x] Phase 7: trainer assignment, workout plan builder, member portal (plan, ticks, membership, payments)
-- [ ] Phase 8: awaiting approval
+- [x] Phase 8: announcements (admin drafts/publish/archive, read counts; member feed with unread)
+- [ ] Phase 9: awaiting approval
 - [ ] Phase 9: schedule daily expiry job (refresh_membership_statuses) — scheduler extension not yet available
 - [ ] Phases 3–10 (see docs/ARCHITECTURE.md)

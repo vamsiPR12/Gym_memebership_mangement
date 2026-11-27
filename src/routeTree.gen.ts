@@ -23,6 +23,7 @@ import { Route as SetupRouteImport } from './routes/setup'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminAnnouncementsRouteImport } from './routes/_authenticated/admin.announcements'
 import { Route as AuthenticatedAdminMembersIndexRouteImport } from './routes/_authenticated/admin.members.index'
 import { Route as AuthenticatedAdminMembersIdRouteImport } from './routes/_authenticated/admin.members.$id'
 import { Route as AuthenticatedAdminWorkoutsIndexRouteImport } from './routes/_authenticated/admin.workouts.index'
@@ -97,6 +98,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminAnnouncementsRoute =
+  AuthenticatedAdminAnnouncementsRouteImport.update({
+    id: '/announcements',
+    path: '/announcements',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminMembersIndexRoute =
   AuthenticatedAdminMembersIndexRouteImport.update({
     id: '/members/',
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
   '/setup': typeof SetupRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/portal': typeof AuthenticatedPortalRoute
+  '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
   '/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
@@ -153,6 +161,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/setup': typeof SetupRoute
   '/portal': typeof AuthenticatedPortalRoute
+  '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
   '/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
@@ -174,6 +183,7 @@ export interface FileRoutesById {
   '/setup': typeof SetupRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/portal': typeof AuthenticatedPortalRoute
+  '/_authenticated/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
   '/_authenticated/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
@@ -195,6 +205,7 @@ export interface FileRouteTypes {
     | '/setup'
     | '/admin'
     | '/portal'
+    | '/admin/announcements'
     | '/admin/'
     | '/admin/members/$id'
     | '/admin/workouts/$memberId'
@@ -213,6 +224,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/setup'
     | '/portal'
+    | '/admin/announcements'
     | '/admin'
     | '/admin/members/$id'
     | '/admin/workouts/$memberId'
@@ -233,6 +245,7 @@ export interface FileRouteTypes {
     | '/setup'
     | '/_authenticated/admin'
     | '/_authenticated/portal'
+    | '/_authenticated/admin/announcements'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/members/$id'
     | '/_authenticated/admin/workouts/$memberId'
@@ -354,6 +367,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/announcements': {
+      id: '/_authenticated/admin/announcements'
+      path: '/announcements'
+      fullPath: '/admin/announcements'
+      preLoaderRoute: typeof AuthenticatedAdminAnnouncementsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/members/': {
       id: '/_authenticated/admin/members/'
       path: '/members'
@@ -386,6 +406,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAnnouncementsRoute: typeof AuthenticatedAdminAnnouncementsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminMembersIdRoute: typeof AuthenticatedAdminMembersIdRoute
   AuthenticatedAdminWorkoutsMemberIdRoute: typeof AuthenticatedAdminWorkoutsMemberIdRoute
@@ -394,6 +415,7 @@ interface AuthenticatedAdminRouteChildren {
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAnnouncementsRoute: AuthenticatedAdminAnnouncementsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminMembersIdRoute: AuthenticatedAdminMembersIdRoute,
   AuthenticatedAdminWorkoutsMemberIdRoute:
