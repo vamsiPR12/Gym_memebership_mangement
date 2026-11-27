@@ -24,10 +24,12 @@ import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedPortalRouteImport } from './routes/_authenticated/portal'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAnnouncementsRouteImport } from './routes/_authenticated/admin.announcements'
+import { Route as AuthenticatedAdminReportsRouteImport } from './routes/_authenticated/admin.reports'
 import { Route as AuthenticatedAdminMembersIndexRouteImport } from './routes/_authenticated/admin.members.index'
 import { Route as AuthenticatedAdminMembersIdRouteImport } from './routes/_authenticated/admin.members.$id'
 import { Route as AuthenticatedAdminWorkoutsIndexRouteImport } from './routes/_authenticated/admin.workouts.index'
 import { Route as AuthenticatedAdminWorkoutsMemberIdRouteImport } from './routes/_authenticated/admin.workouts.$memberId'
+import { Route as ApiPublicJobsRefreshMembershipsRouteImport } from './routes/api/public/jobs/refresh-memberships'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -104,6 +106,12 @@ const AuthenticatedAdminAnnouncementsRoute =
     path: '/announcements',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminReportsRoute =
+  AuthenticatedAdminReportsRouteImport.update({
+    id: '/reports',
+    path: '/reports',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminMembersIndexRoute =
   AuthenticatedAdminMembersIndexRouteImport.update({
     id: '/members/',
@@ -128,6 +136,12 @@ const AuthenticatedAdminWorkoutsMemberIdRoute =
     path: '/workouts/$memberId',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const ApiPublicJobsRefreshMembershipsRoute =
+  ApiPublicJobsRefreshMembershipsRouteImport.update({
+    id: '/api/public/jobs/refresh-memberships',
+    path: '/api/public/jobs/refresh-memberships',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -143,9 +157,11 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/portal': typeof AuthenticatedPortalRoute
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
+  '/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
   '/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
+  '/api/public/jobs/refresh-memberships': typeof ApiPublicJobsRefreshMembershipsRoute
   '/admin/members/': typeof AuthenticatedAdminMembersIndexRoute
   '/admin/workouts/': typeof AuthenticatedAdminWorkoutsIndexRoute
 }
@@ -162,9 +178,11 @@ export interface FileRoutesByTo {
   '/setup': typeof SetupRoute
   '/portal': typeof AuthenticatedPortalRoute
   '/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
+  '/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
   '/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
+  '/api/public/jobs/refresh-memberships': typeof ApiPublicJobsRefreshMembershipsRoute
   '/admin/members': typeof AuthenticatedAdminMembersIndexRoute
   '/admin/workouts': typeof AuthenticatedAdminWorkoutsIndexRoute
 }
@@ -184,9 +202,11 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/portal': typeof AuthenticatedPortalRoute
   '/_authenticated/admin/announcements': typeof AuthenticatedAdminAnnouncementsRoute
+  '/_authenticated/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/_authenticated/admin/members/$id': typeof AuthenticatedAdminMembersIdRoute
   '/_authenticated/admin/workouts/$memberId': typeof AuthenticatedAdminWorkoutsMemberIdRoute
+  '/api/public/jobs/refresh-memberships': typeof ApiPublicJobsRefreshMembershipsRoute
   '/_authenticated/admin/members/': typeof AuthenticatedAdminMembersIndexRoute
   '/_authenticated/admin/workouts/': typeof AuthenticatedAdminWorkoutsIndexRoute
 }
@@ -206,9 +226,11 @@ export interface FileRouteTypes {
     | '/admin'
     | '/portal'
     | '/admin/announcements'
+    | '/admin/reports'
     | '/admin/'
     | '/admin/members/$id'
     | '/admin/workouts/$memberId'
+    | '/api/public/jobs/refresh-memberships'
     | '/admin/members/'
     | '/admin/workouts/'
   fileRoutesByTo: FileRoutesByTo
@@ -225,9 +247,11 @@ export interface FileRouteTypes {
     | '/setup'
     | '/portal'
     | '/admin/announcements'
+    | '/admin/reports'
     | '/admin'
     | '/admin/members/$id'
     | '/admin/workouts/$memberId'
+    | '/api/public/jobs/refresh-memberships'
     | '/admin/members'
     | '/admin/workouts'
   id:
@@ -246,9 +270,11 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/_authenticated/portal'
     | '/_authenticated/admin/announcements'
+    | '/_authenticated/admin/reports'
     | '/_authenticated/admin/'
     | '/_authenticated/admin/members/$id'
     | '/_authenticated/admin/workouts/$memberId'
+    | '/api/public/jobs/refresh-memberships'
     | '/_authenticated/admin/members/'
     | '/_authenticated/admin/workouts/'
   fileRoutesById: FileRoutesById
@@ -265,6 +291,7 @@ export interface RootRouteChildren {
   PlansRoute: typeof PlansRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SetupRoute: typeof SetupRoute
+  ApiPublicJobsRefreshMembershipsRoute: typeof ApiPublicJobsRefreshMembershipsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -374,6 +401,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminAnnouncementsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/reports': {
+      id: '/_authenticated/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AuthenticatedAdminReportsRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/members/': {
       id: '/_authenticated/admin/members/'
       path: '/members'
@@ -402,11 +436,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminWorkoutsMemberIdRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/api/public/jobs/refresh-memberships': {
+      id: '/api/public/jobs/refresh-memberships'
+      path: '/api/public/jobs/refresh-memberships'
+      fullPath: '/api/public/jobs/refresh-memberships'
+      preLoaderRoute: typeof ApiPublicJobsRefreshMembershipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAnnouncementsRoute: typeof AuthenticatedAdminAnnouncementsRoute
+  AuthenticatedAdminReportsRoute: typeof AuthenticatedAdminReportsRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
   AuthenticatedAdminMembersIdRoute: typeof AuthenticatedAdminMembersIdRoute
   AuthenticatedAdminWorkoutsMemberIdRoute: typeof AuthenticatedAdminWorkoutsMemberIdRoute
@@ -416,6 +458,7 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAnnouncementsRoute: AuthenticatedAdminAnnouncementsRoute,
+  AuthenticatedAdminReportsRoute: AuthenticatedAdminReportsRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
   AuthenticatedAdminMembersIdRoute: AuthenticatedAdminMembersIdRoute,
   AuthenticatedAdminWorkoutsMemberIdRoute:
@@ -452,6 +495,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlansRoute: PlansRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SetupRoute: SetupRoute,
+  ApiPublicJobsRefreshMembershipsRoute: ApiPublicJobsRefreshMembershipsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

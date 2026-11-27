@@ -46,3 +46,4 @@ use the editor.
 - Membership/payment writes go through src/lib/billing.functions.ts; status changes come only from refresh_membership_statuses() (called via service role after writes), except voiding the last confirmed payment returns an active membership to pending. Why: one status rule; access never outlives payment.
 - Saving a workout plan inserts a new active version and deactivates the old one (never edits days/exercises in place). Why: completions cascade from exercises, so in-place edits would erase history.
 - Announcement writes go through src/lib/announcements.functions.ts (admin check + audit); members mark reads directly via RLS. Why: audited admin actions, cheap member reads.
+- Daily membership status refresh runs via managed HTTP schedule "refresh-membership-statuses" (18:35 UTC = 00:05 IST) hitting /api/public/jobs/refresh-memberships (cron-auth). Why: pg_cron schema unavailable; route keeps logic in one SQL function.
