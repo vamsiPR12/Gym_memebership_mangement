@@ -23,8 +23,12 @@ function Setup() {
     try {
       const r = await create({ data: { fullName: String(fd.get("fullName")), email: String(fd.get("email")), password: String(fd.get("password")) } });
       setMsg(r.ok ? { ok: true, text: "Admin account created. You can now log in." } : { ok: false, text: r.error });
-    } catch {
-      setMsg({ ok: false, text: "Check the details: name 2+ characters, valid email, password 8+ characters." });
+    } catch (error) {
+  console.error("[Setup form] Account creation failed:", error);
+  setMsg({
+    ok: false,
+    text: "Account creation failed. Check the server terminal for details.",
+  });
     }
     setBusy(false);
   };
@@ -34,9 +38,34 @@ function Setup() {
         <div className="space-y-4"><p className="text-muted-foreground">{msg?.text ?? "Setup is complete."}</p><Link to="/login" className={`${btnCls} block text-center`}>Go to login</Link></div>
       ) : (
         <form onSubmit={onSubmit} className="space-y-4">
-          <input name="fullName" placeholder="Full name" className={inputCls} maxLength={100} />
-          <input name="email" type="email" placeholder="Admin email" className={inputCls} maxLength={255} />
-          <input name="password" type="password" autoComplete="new-password" placeholder="Password (8+ characters)" className={inputCls} />
+          <input
+  name="fullName"
+  placeholder="Full name"
+  className={inputCls}
+  maxLength={100}
+  minLength={2}
+  required
+/>
+
+<input
+  name="email"
+  type="email"
+  placeholder="Admin email"
+  className={inputCls}
+  maxLength={255}
+  required
+/>
+
+<input
+  name="password"
+  type="password"
+  autoComplete="new-password"
+  placeholder="Password (8+ characters)"
+  className={inputCls}
+  minLength={8}
+  maxLength={72}
+  required
+/>
           {msg && <p role="alert" className="text-sm text-destructive">{msg.text}</p>}
           <button disabled={busy} className={btnCls}>{busy ? "Creating…" : "Create admin"}</button>
         </form>

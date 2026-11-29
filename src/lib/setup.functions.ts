@@ -23,7 +23,10 @@ export const createFirstAdmin = createServerFn({ method: "POST" })
       console.error(error);
       return { ok: false as const, error: error?.message ?? "Could not create the account." };
     }
-    const { error: roleErr } = await supabaseAdmin.from("user_roles").insert({ user_id: created.user.id, role: "admin" });
+   const { error: roleErr } = await supabaseAdmin.rpc(
+  "claim_first_admin",
+  { _user_id: created.user.id }
+);
     if (roleErr) {
       console.error(roleErr);
       await supabaseAdmin.auth.admin.deleteUser(created.user.id);

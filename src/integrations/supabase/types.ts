@@ -1,4 +1,4 @@
-export type Json =
+﻿export type Json =
   | string
   | number
   | boolean
@@ -645,6 +645,7 @@ export type Database = {
     Functions: {
       can_access_plan: { Args: { _plan: string }; Returns: boolean }
       can_edit_plan: { Args: { _plan: string }; Returns: boolean }
+      claim_first_admin: { Args: { _user_id: string }; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
