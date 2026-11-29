@@ -6,7 +6,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
+.env
+.env.*
+!.env.example
 node_modules
 dist
 dist-ssr
@@ -30,3 +32,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Supabase local temporary files
+supabase/.temp/
+
+# Local type backups and review files
+src/integrations/supabase/types.backup.ts
+migration-review.txt
+migration-source-review.txt

@@ -32,6 +32,12 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
 function createSupabaseAdminClient() {
   const SUPABASE_URL = process.env['SUPABASE_URL'];
   const SUPABASE_SERVICE_ROLE_KEY = process.env['SUPABASE_SERVICE_ROLE_KEY'];
+  console.log("[Supabase diagnostic]", {
+  urlLoaded: Boolean(SUPABASE_URL),
+  serviceKeyLoaded: Boolean(SUPABASE_SERVICE_ROLE_KEY),
+  urlLooksCorrect: SUPABASE_URL?.startsWith("https://") ?? false,
+  keyPrefix: SUPABASE_SERVICE_ROLE_KEY?.slice(0, 10) ?? "MISSING",
+});
 
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     const missing = [
@@ -42,7 +48,11 @@ function createSupabaseAdminClient() {
     console.error(`[Supabase] ${message}`);
     throw new Error(message);
   }
-
+ console.log("[Supabase client] Creating admin client:", {
+  url: SUPABASE_URL,
+  keyPrefix: SUPABASE_SERVICE_ROLE_KEY.slice(0, 12),
+  keyLength: SUPABASE_SERVICE_ROLE_KEY.length,
+});
   return createClient<Database>(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
     global: {
       fetch: createSupabaseFetch(SUPABASE_SERVICE_ROLE_KEY),
