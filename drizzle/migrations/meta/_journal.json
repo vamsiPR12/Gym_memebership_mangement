@@ -22,6 +22,13 @@
       "when": 1795768024099,
       "tag": "0002_split_public_plan_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797849078078,
+      "tag": "0003_harden_role_checks_and_billing",
+      "breakpoints": true
     }
   ]
 }

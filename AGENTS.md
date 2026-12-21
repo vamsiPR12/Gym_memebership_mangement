@@ -38,7 +38,7 @@ use the editor.
 - Permission helpers (has_role, is_trainer_of, is_staff, can_access_plan, can_edit_plan) are not executable by anon; anon-facing policies must not call them. Why: keeps role checks private; anon policies would error.
 - Public read data goes through src/lib/public-data.functions.ts with the server publishable client. Why: SSR-safe, RLS-scoped.
 - Membership status is refreshed by public.refresh_membership_statuses() (expires past end_date; activates pending only when a confirmed payment exists). Why: renewal must never imply payment.
-- Public sign-up is disabled; accounts are created by admins via service-role server functions. The first admin comes from /setup, which refuses once any admin exists. Why: gym approves members.
+- Public sign-up is disabled; accounts are created by admins via service-role server functions. The first admin comes from /setup, which refuses once any admin exists and requires the server secret SETUP_TOKEN (unset = setup closed). Why: gym approves members.
 - Keep the migration-only first-admin RPC type extension in setup.server.ts and fail closed when the RPC is unavailable; never alter generated Cloud types or substitute a non-atomic role insert. Why: migration schemas can differ without weakening setup safeguards.
 - Signed-in pages live under src/routes/_authenticated/ (ssr:false gate loads user + roles into context); /portal requires member, /admin requires admin or trainer. Site header/footer hide on those paths. Why: one gate, role checks per area; RLS still enforces data access.
 
@@ -49,3 +49,5 @@ use the editor.
 - Announcement writes go through src/lib/announcements.functions.ts (admin check + audit); members mark reads directly via RLS. Why: audited admin actions, cheap member reads.
 - Daily membership status refresh runs via managed HTTP schedule "refresh-membership-statuses" (18:35 UTC = 00:05 IST) hitting /api/public/jobs/refresh-memberships (cron-auth). Why: pg_cron schema unavailable; route keeps logic in one SQL function.
 - Site images live in public/images and are referenced as /images/<name>; no Lovable CDN pointers. Why: app must run independently of Lovable hosting.
+- has_role/is_staff/is_trainer_of answer only for the caller (or service role) and has_role is false for inactive profiles; server admin checks call rpc has_role as the caller. Why: no role probing; deactivation takes effect at once.
+- Only admins insert payments, and a DB trigger lets a membership be active only with a confirmed payment. Why: access never without payment.

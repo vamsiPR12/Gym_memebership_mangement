@@ -25,8 +25,10 @@ export const revenueByMethod = (pays: PaymentLite[], month: string) => {
   return t;
 };
 
+// A leading = + - @ (or tab/CR) would run as a formula in a spreadsheet; an apostrophe makes it plain text.
 const csvCell = (v: unknown) => {
-  const s = String(v ?? "");
+  const raw = String(v ?? "");
+  const s = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
   return /[",\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
 };
 export const toCsv = (rows: Record<string, unknown>[], cols: string[]) =>

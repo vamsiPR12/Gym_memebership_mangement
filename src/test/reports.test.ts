@@ -13,5 +13,7 @@ describe("reports", () => {
   it("monthly revenue excludes voided payments", () =>
     expect(revenueByMonth(pays, ["2026-10", "2026-11"])).toEqual([{ month: "2026-10", paise: 150000 }, { month: "2026-11", paise: 570000 }]));
   it("splits a month's revenue by method", () => expect(revenueByMethod(pays, "2026-11")).toEqual({ cash: 150000, upi: 420000 }));
+  it("exported cells never start a spreadsheet formula", () =>
+    expect(toCsv([{ a: "=HYPERLINK(1)", b: "+1", c: "-2", d: "@x", e: "Asha" }], ["a", "b", "c", "d", "e"])).toBe("a,b,c,d,e\n'=HYPERLINK(1),'+1,'-2,'@x,Asha"));
   it("quotes CSV cells with commas", () => expect(toCsv([{ a: "x,y" }], ["a"])).toBe('a\n"x,y"'));
 });

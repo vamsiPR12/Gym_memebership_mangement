@@ -21,7 +21,7 @@ function Setup() {
     const fd = new FormData(e.currentTarget);
     setBusy(true);
     try {
-      const r = await create({ data: { fullName: String(fd.get("fullName")), email: String(fd.get("email")), password: String(fd.get("password")) } });
+      const r = await create({ data: { fullName: String(fd.get("fullName")), email: String(fd.get("email")), password: String(fd.get("password")), setupCode: String(fd.get("setupCode")) } });
       setMsg(r.ok ? { ok: true, text: "Admin account created. You can now log in." } : { ok: false, text: r.error });
     } catch (error) {
   console.error("[Setup form] Account creation failed:", error);
@@ -66,6 +66,7 @@ function Setup() {
   maxLength={72}
   required
 />
+          <input name="setupCode" type="password" autoComplete="off" placeholder="Setup code" className={inputCls} maxLength={200} required />
           {msg && <p role="alert" className="text-sm text-destructive">{msg.text}</p>}
           <button disabled={busy} className={btnCls}>{busy ? "Creating…" : "Create admin"}</button>
         </form>
