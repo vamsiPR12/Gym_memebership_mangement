@@ -39,6 +39,7 @@ use the editor.
 - Public read data goes through src/lib/public-data.functions.ts with the server publishable client. Why: SSR-safe, RLS-scoped.
 - Membership status is refreshed by public.refresh_membership_statuses() (expires past end_date; activates pending only when a confirmed payment exists). Why: renewal must never imply payment.
 - Public sign-up is disabled; accounts are created by admins via service-role server functions. The first admin comes from /setup, which refuses once any admin exists. Why: gym approves members.
+- Keep the migration-only first-admin RPC type extension in setup.server.ts and fail closed when the RPC is unavailable; never alter generated Cloud types or substitute a non-atomic role insert. Why: migration schemas can differ without weakening setup safeguards.
 - Signed-in pages live under src/routes/_authenticated/ (ssr:false gate loads user + roles into context); /portal requires member, /admin requires admin or trainer. Site header/footer hide on those paths. Why: one gate, role checks per area; RLS still enforces data access.
 
 - Admin reads use the browser client (RLS) via query options in src/lib/admin-queries.ts; account creation/updates go through src/lib/members.functions.ts (admin check, service role, audit log). Why: auth users need the service role; every change is audited.

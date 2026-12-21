@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { adminExists } from "./setup.server";
+import { adminExists, claimFirstAdmin } from "./setup.server";
 
 export const getSetupState = createServerFn({ method: "GET" }).handler(async () => ({ needsSetup: !(await adminExists()) }));
 
@@ -23,10 +23,7 @@ export const createFirstAdmin = createServerFn({ method: "POST" })
       console.error(error);
       return { ok: false as const, error: error?.message ?? "Could not create the account." };
     }
-   const { error: roleErr } = await supabaseAdmin.rpc(
-  "claim_first_admin",
-  { _user_id: created.user.id }
-);
+    const { error: roleErr } = await claimFirstAdmin(created.user.id);
     if (roleErr) {
       console.error(roleErr);
       await supabaseAdmin.auth.admin.deleteUser(created.user.id);
