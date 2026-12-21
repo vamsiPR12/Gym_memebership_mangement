@@ -1,4 +1,4 @@
-﻿export type Json =
+export type Json =
   | string
   | number
   | boolean
@@ -20,6 +20,7 @@ export type Database = {
           member_id: string
           read_at: string
         }
+        ComputedFields: never
         Insert: {
           announcement_id: string
           member_id: string
@@ -58,6 +59,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           entity_id: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id?: string | null
@@ -125,6 +128,7 @@ export type Database = {
           sets: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           day_id: string
           id?: string
@@ -161,36 +165,37 @@ export type Database = {
         Row: {
           address: string | null
           email: string | null
-          hours: Json
+          hours: NonNullable<Json>
           id: boolean
           map_url: string | null
           name: string
           phone: string | null
-          socials: Json
+          socials: NonNullable<Json>
           timezone: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           email?: string | null
-          hours?: Json
+          hours?: NonNullable<Json>
           id?: boolean
           map_url?: string | null
           name: string
           phone?: string | null
-          socials?: Json
+          socials?: NonNullable<Json>
           timezone?: string
           updated_at?: string
         }
         Update: {
           address?: string | null
           email?: string | null
-          hours?: Json
+          hours?: NonNullable<Json>
           id?: boolean
           map_url?: string | null
           name?: string
           phone?: string | null
-          socials?: Json
+          socials?: NonNullable<Json>
           timezone?: string
           updated_at?: string
         }
@@ -209,6 +214,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_days: number
@@ -248,6 +254,7 @@ export type Database = {
           status: Database["public"]["Enums"]["membership_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -305,6 +312,7 @@ export type Database = {
           reference: string
           status: Database["public"]["Enums"]["payment_status"]
         }
+        ComputedFields: never
         Insert: {
           amount_paise: number
           corrects_payment_id?: string | null
@@ -383,6 +391,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           avatar_url?: string | null
@@ -423,6 +432,7 @@ export type Database = {
           member_id: string
           trainer_id: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           member_id: string
@@ -460,6 +470,7 @@ export type Database = {
           specialization: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
@@ -494,6 +505,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -514,6 +526,7 @@ export type Database = {
           id: string
           member_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_on?: string
           created_at?: string
@@ -552,6 +565,7 @@ export type Database = {
           plan_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           day_label: string
           id?: string
@@ -588,6 +602,7 @@ export type Database = {
           trainer_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -645,7 +660,6 @@ export type Database = {
     Functions: {
       can_access_plan: { Args: { _plan: string }; Returns: boolean }
       can_edit_plan: { Args: { _plan: string }; Returns: boolean }
-      claim_first_admin: { Args: { _user_id: string }; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
